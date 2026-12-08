@@ -7,8 +7,8 @@ Every feature, however small, goes through the same stages, and each stage is re
 1. **User stories.** Change the stories first, if the behaviour changes. They are a living document: they describe the current intended behaviour only; stories that no longer apply are removed, not kept as history (git has the history).
 2. **User experience.** The user interface as the changed stories need it, built for real — every screen, element and state, with the stories' texts and its look finished — with stubs behind what later stages write. The maintainer reviews it by using it and from its screenshots. A story with no screen has no user experience.
 3. **End-to-end tests.** Each changed story played from the outside against the running system, with the points where a screen is compared with its approved screenshot; they depend on the stories and the user interface of stage 2 alone, so they come before the design, and they fail.
-4. **Design.** The ports (interfaces and the value types they exchange) of every component the stories reach, and the migration the stories need, and `design/README.md` when the stories give a component a new responsibility or interaction, or need a new component — which most stories do not. Those files only: the rest of the code may stop compiling against them. This is what the maintainer decides on; everything behind it is the later stages'.
-5. **Unit tests.** The code compiles again with stub bodies where it no longer fits the ports, and unit tests are written against the ports and pure functions. They compile and fail.
+4. **Design.** The ports (interfaces and the value types they exchange) of every component the stories reach, the glue that joins them, and the migration the stories need, and `design/README.md` when the stories give a component a new responsibility or interaction, or need a new component — which most stories do not. Those files only: the rest of the code may stop compiling against them. This is what the maintainer decides on; everything behind it is the later stages'.
+5. **Unit tests.** The code compiles again with stub bodies where it no longer fits the ports, and unit tests are written against each component alone, through its inbound port with fakes of its outbound port, and against pure functions. They compile and fail.
 6. **Implementation.** Code that makes the unit and end-to-end tests pass, screenshots ignored: the stubs of stage 2 filled and its temporary code removed, the user interface otherwise as stage 2 built it.
 7. **Finalize.** Every end-to-end test run with its screenshots compared: the screenshots the changed stories add or change are taken, judged against the stories and stage 2's review by a subagent, and shown to the maintainer; any other screen that changed is a regression, back to stage 6.
 
@@ -19,6 +19,18 @@ A feature that reaches several components is one change: the stories, the design
 If a later stage needs to deviate from an earlier one, the earlier stage's artefact is updated in the same change, and the maintainer is told.
 
 Write only what is true now, in the stories, the design, code comments and test names. When something is removed or renamed, delete every mention of it: never write that a screen, command, rule or type "no longer exists", "was replaced by", "is gone" or "used to", and never explain a decision by the old state of things.
+
+## Components and glue
+Every project is built the same way: its code is components, joined by glue. Its `design/README.md` says what a component and the glue are in its language and where they live; its *Workflow* says where the glue is and the command that checks the rules below on the source.
+
+- **A component** offers one flat list of functions, its inbound port, and declares the functions it needs from outside as another, its outbound port, with the value types they exchange. Nothing else of it is visible from outside. It is made as an instance, from an implementation of its outbound port (`new(outbound) -> inbound`), as many as are asked for. A component that needs nothing from outside has no outbound port.
+- **No component depends on another**, not even on its types: two components that exchange a value each declare their own copy of it.
+- **The glue** implements a component's outbound port with the inbound ports of the components that provide it, and decides nothing. Each of its functions is one call of one provider's function, its arguments and result passed through converters; a converter only moves each field and variant to the one of the same name in the other copy, written so that a field the copies do not share fails to build.
+- **Calls between components have no cycle**: a component that must hear from another gets it as a return value or asks for it, instead of being called back.
+- **The composition root** makes the instances, joins them with the glue, and runs the loops that drive them; it is the only code that knows every component.
+- **Each component is tested alone**, through its inbound port, with fakes of its own outbound port; components meet only in the end-to-end tests.
+
+So the design a maintainer reviews is the components' ports and the glue between them. A call the glue cannot carry as one call with same-named fields is a change to the ports, never a decision made in the glue.
 
 ## The skills
 Each stage is a skill in `.claude/skills/`, started by the maintainer: `/stories`, `/ux`, `/e2e-tests`, `/design`, `/unit-tests`, `/implement`, `/finalize`; `/screenshots` shows the user interface in the chat at any time. A skill does its own stage only, within the files it names, and stops for review; **never start the next stage on your own**, and never do a stage's work outside its skill. A stage with nothing to change says so instead of inventing work. `/coverage` checks, at any time, which stories the tests do not really cover.

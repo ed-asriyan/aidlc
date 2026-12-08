@@ -12,7 +12,11 @@ if [ $# -lt 3 ]; then
   sed -n '6,7p' "$0" >&2
   exit 2
 fi
-root="$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"
+# The script lives in a submodule of the project, at `.claude/skills`: the
+# project's root is the submodule's superproject.
+here="$(dirname "$0")"
+root="$(git -C "$here" rev-parse --show-superproject-working-tree)"
+[ -n "$root" ] || root="$(git -C "$here" rev-parse --show-toplevel)"
 stories="$root/$1"
 id="$2"
 shift 2
