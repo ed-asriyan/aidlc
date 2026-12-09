@@ -15,6 +15,70 @@ A way of building software with an AI agent: every feature goes through seven re
 
 The skills hold nothing particular to one project: what they need from it is the two files below. A project without a user interface says so there, and `/ux`, `/finalize` and `/screenshots` then have nothing to do; one without screenshot tests skips their parts of `/e2e-tests` and `/implement`.
 
+## A project's repository
+Every project that uses the method is laid out the same way, so an agent finds each thing at the same place in all of them:
+
+```
+CLAUDE.md                     loads the method and the project's guide (@.claude/skills/METHOD.md, @AGENTS.md)
+AGENTS.md                     what the project is, and its Workflow: the values the skills use
+.claude/skills/               this repository, as a git submodule
+.devcontainer/                the development container: the toolchain every command of Workflow needs
+.github/workflows/            CI: the unit and end-to-end tests of every pull request; CD: every commit to master deployed
+stories/README.md             what the system does, as the people who use it see it
+design/README.md              how it is built: the components, what each is responsible for, offers and needs; the schema
+e2e/                          the end-to-end tests: the stories played from outside against the running system
+  tests/                      a test per story, citing its id
+  …                           the harness: the system started as it is deployed, a user played, the clock moved
+src/                          the code
+  components/<component>/     a component: depends on no other component, not even on its types
+    ports.<ext>               its inbound port, its outbound port and the value types they exchange;
+                              nothing else of it is visible (src/ports.rs in a Rust crate, ports.ts in TypeScript)
+    …                         its implementation, with its unit tests beside the code they test
+  apps/<app>/                 a thing that runs and is deployed on its own: a binary, a website, a function
+    <entry point>             the composition root: one instance of each component, the glue, the drivers started
+    glue/                     each component's outbound port, made of the inbound ports that provide it;
+                              the drivers that pass one component's events on to another; the converters
+```
+
+Besides these, a project has the files its build and deployment need at the places their tools look for them: a `Dockerfile` and compose files, a workspace manifest, a platform's configuration. Where a platform wants the code at a path of its own, the deployment links it there.
+
+An app joins its components only through its glue, and the glue decides nothing ([`METHOD.md`](METHOD.md) *Components and glue*):
+
+```mermaid
+flowchart LR
+  subgraph app["an app, in src/apps"]
+    root["composition root"]
+    glue["glue"]
+  end
+  a["component A"] -- "its outbound port" --> glue
+  glue -- "B's inbound port" --> b["component B"]
+  root -. "makes" .-> a
+  root -. "makes" .-> b
+  root -. "makes, starts its drivers" .-> glue
+```
+
+## The stages
+What each stage does, as the maintainer sees it: what they start it with, what the agent changes, and what they review before starting the next.
+
+### 4. Design: `/design`
+Started once the end-to-end tests of the changed stories are reviewed. The agent decides, by `design/README.md` *Components*, which component owns each changed story, and writes the interface the stories need, as real code, and nothing else:
+
+- in `src/components/<component>/ports.<ext>`, the new and changed functions of the component's inbound and outbound ports and the value types they exchange, each component with its own copy of a type it shares with another;
+- in `src/apps/<app>/glue/`, for each new outbound function, the glue that carries it: one call of the provider's inbound function and the converters it needs; a driver, for a component that a story makes react to another's event or to a time;
+- a new migration, when the stored data changes;
+- `design/README.md`, when a story gives a component a responsibility or an interaction it does not have, or needs a new component.
+
+The rest of the code may stop compiling against the new ports. The agent stops with the diff and, per story, the component that owns it, the ports and the tables that serve it, which component provides each new outbound function, and what the change reaches: the code that no longer fits, which the next stages make fit. This is what the maintainer decides on: the ports and the glue are the design, everything behind them is the later stages'. A call the glue cannot carry as one call with same-named fields sends the design back, never into the glue.
+
+### 6. Implementation: `/implement`
+Started once the unit tests are reviewed: they compile against the ports, with stub bodies, and fail. The agent writes everything the design left out, until every unit and end-to-end test passes:
+
+- inside each component, behind its inbound port: its application, its pure rules, its adapters of the outside world;
+- in each app, the composition root;
+- what *Workflow* says only the implementation writes (the texts, say), and the removal of code a removed feature no longer needs.
+
+It changes no test, no port, no glue and no migration, and for a project with a user interface it changes nothing a person sees: what needs one of those stops it, and the maintainer decides. It stops with the implementation summarised per component, and the exit checks: the unit tests, the end-to-end tests (screenshots ignored), the lint, the glue check, and no stub left. The feature is then finished, or goes to `/finalize` for its screenshots; the agent commits only when asked.
+
 ## Using it in a project
 Every project uses this repository as it is, as a git submodule at `.claude/skills`, so the method is one for all of them and changes in one place:
 
