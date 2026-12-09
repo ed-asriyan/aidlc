@@ -38,7 +38,7 @@ A change to the method — a skill, or `METHOD.md` — is made here, for every p
 ### `design/README.md`
 How the project is built, in these sections; the skills refer to them by name:
 
-- `## Overview` — what the system is; what a component, its ports, the glue and the composition root are in the project's language ([`METHOD.md`](METHOD.md) *Components and glue*), and the rules the project adds for every change.
+- `## Overview` — what the system is; what a component, its ports, the glue, its drivers and the composition root are in the project's language ([`METHOD.md`](METHOD.md) *Components and glue*), and the rules the project adds for every change; and a Mermaid diagram of the components: a solid arrow from each component to each provider of its outbound port, labelled with what it needs and how many functions, and a dotted one for each driver, from the component it reads to the one it passes on to, labelled with the driver and its two functions. Two components that call each other have an arrow each way.
 - `## Components` — one `### <name>` per component or bounded context, each with **Responsible for:**, **Not responsible for:**, **Inbound:** (what it offers) and **Outbound:** (what it needs, and which components provide it), and the tables it owns, if any.
 - `## Source layout` — where each kind of code goes: the components, their ports, the glue, the composition root, migrations, tests. `/design` changes only the ports, the glue and the migrations, so this section has to say which files they are.
 - `## Schema` — for a project with a database: the whole schema, generated from the migrations and checked by a test, never edited by hand.
@@ -50,7 +50,7 @@ The project's values the skills use:
 
 - **Stories:** the stories document, the story id format and its regex, how a story is written there.
 - **UX:** which code is the user interface, how to run it locally and at which address, and how a screen or a state is reached; or that the project has no user interface.
-- **Glue:** where the glue and the composition root are, and the command that checks the rules of [`METHOD.md`](METHOD.md) *Components and glue* on the source.
+- **Glue:** where the glue, its drivers and the composition root are, and the command that checks the rules of [`METHOD.md`](METHOD.md) *Components and glue* on the source.
 - **Stub body:** what a body that is not implemented yet is (`todo!()`, `raise NotImplementedError`, …).
 - **Schema snapshot:** where the generated whole schema is (usually `design/README.md` *Schema*), and the command that regenerates it.
 - **Tests:** how a unit test cites its story, where a component's fakes of its outbound port are, the test helpers, the edge cases the stories have.
