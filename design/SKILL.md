@@ -28,10 +28,6 @@ Change these, and no other file:
 
 Everything else stays as it is, even where it no longer compiles against the new ports: implementors, callers, applications, adapters, unit tests, end-to-end tests, texts, the composition root. Making it compile again is the next stages' work.
 
-If the stories need no change to the ports or the schema (a wording change, say), say so and change nothing.
-
-Write the current interface only: a removed or renamed component, port, type or column is simply gone, and neither the design nor a doc comment says what was there before.
-
 ## Exit check
 1. The diff touches only `design/README.md`, the ports, the glue and the new migration.
 2. Run the project's build command: the ports and the glue themselves must have no errors of their own (syntax, an unknown type, a field the copies do not share). The errors elsewhere are the change's reach; keep them for the finish.

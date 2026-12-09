@@ -16,18 +16,17 @@ The stories, the user interface from stage 2 with its stubs and its temporary co
 
 ## Scope
 - Fill the stub bodies and whatever the stories require behind them, outside the test files.
-- Everything the design left out is yours: the code inside each component (its application, pure rules, adapters), the composition root and the loops it runs, texts and their wording, and the removal of code a removed feature no longer needs.
+- Everything the design left out is yours: the code inside each component (its application, pure rules, adapters), the composition root, what *Workflow* says only the implementation writes, and the removal of code a removed feature no longer needs.
 - **Don't change tests**, unit or end-to-end. If a test looks wrong, or cannot pass without breaking the stories or the rules of `design/README.md`, stop and explain; the maintainer decides whether the test or the story changes.
 - **The user interface stays as stage 2 built it**, for a project with one: fill its stubs with the real code, remove the code it marked as temporary, and change nothing a person sees. Never take or change an approved screenshot: when *Workflow* has screenshot tests, this stage runs the end-to-end tests with screenshots ignored, and `/finalize` compares them. If the real code needs the interface to change, stop and say why; the maintainer decides.
 - **Don't change the design.** No new or changed component responsibility in `design/README.md`, port, value type, glue function, converter or migration beyond what `/design` wrote. If the code needs one, stop and say why; the maintainer decides, and the change is made to the ports, the glue or the migration in the same change, the regenerated schema included.
-- A module's doc comment says what its code cannot: the rule it keeps that its callers rely on, the outside constraint it works around, why it is built the way it is. It does not retell the code. Update it when that changes.
+- Update a module's doc comment when what it says changes (`METHOD.md` *General conventions*).
 
 ## Exit check
 1. The project's test command: all unit tests pass, old and new.
 2. The project's end-to-end command (with screenshots ignored, when *Workflow* has screenshot tests): all end-to-end tests pass, old and new. If the system cannot run here (no container runtime), say so.
 3. The project's lint command: no new warnings in the code you wrote. The glue check of *Workflow* passes.
 4. A search of the source for the stub body, and for the stubs and temporary code of stage 2: nothing left from this feature.
-5. You edited no test file in this stage. If you had to, say which and why.
 
 ## Finish
-Summarise the implementation per component, the exit check results, and **stop**. Suggest `/coverage` if the feature changed many stories. The next stage is `/finalize` when the project has screenshot tests; otherwise the feature is complete once the maintainer accepts it. Do not commit unless the maintainer asks.
+Summarise the implementation per component, the exit check results, and **stop**. Suggest `/coverage` if the feature changed many stories. The next stage is `/finalize` when the project has screenshot tests; otherwise the feature is complete once the maintainer accepts it.

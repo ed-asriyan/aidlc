@@ -40,7 +40,7 @@ src/                          the code
                               the drivers that pass one component's events on to another; the converters
 ```
 
-Besides these, a project has the files its build and deployment need at the places their tools look for them: a `Dockerfile` and compose files, a workspace manifest, a platform's configuration. Where a platform wants the code at a path of its own, the deployment links it there.
+Besides these, a project has the files its build and deployment need at the places their tools look for them: a `Dockerfile` and compose files, a workspace manifest, a platform's configuration.
 
 An app joins its components only through its glue, and the glue decides nothing ([`METHOD.md`](METHOD.md) *Components and glue*):
 
@@ -68,7 +68,7 @@ Started once the end-to-end tests of the changed stories are reviewed. The agent
 - a new migration, when the stored data changes;
 - `design/README.md`, when a story gives a component a responsibility or an interaction it does not have, or needs a new component.
 
-The rest of the code may stop compiling against the new ports. The agent stops with the diff and, per story, the component that owns it, the ports and the tables that serve it, which component provides each new outbound function, and what the change reaches: the code that no longer fits, which the next stages make fit. This is what the maintainer decides on: the ports and the glue are the design, everything behind them is the later stages'. A call the glue cannot carry as one call with same-named fields sends the design back, never into the glue.
+The rest of the code may stop compiling against the new ports. The agent stops with the diff and, per story, the component that owns it, the ports and the tables that serve it, which component provides each new outbound function, and what the change reaches: the code that no longer fits, which the next stages make fit. This is what the maintainer decides on: the ports and the glue are the design, everything behind them is the later stages'.
 
 ### 6. Implementation: `/implement`
 Started once the unit tests are reviewed: they compile against the ports, with stub bodies, and fail. The agent writes everything the design left out, until every unit and end-to-end test passes:
@@ -77,7 +77,7 @@ Started once the unit tests are reviewed: they compile against the ports, with s
 - in each app, the composition root;
 - what *Workflow* says only the implementation writes (the texts, say), and the removal of code a removed feature no longer needs.
 
-It changes no test, no port, no glue and no migration, and for a project with a user interface it changes nothing a person sees: what needs one of those stops it, and the maintainer decides. It stops with the implementation summarised per component, and the exit checks: the unit tests, the end-to-end tests (screenshots ignored), the lint, the glue check, and no stub left. The feature is then finished, or goes to `/finalize` for its screenshots; the agent commits only when asked.
+It changes no test, no port, no glue and no migration, and for a project with a user interface it changes nothing a person sees: what needs one of those stops it, and the maintainer decides. It stops with the implementation summarised per component, and the exit checks: the unit tests, the end-to-end tests (screenshots ignored), the lint, the glue check, and no stub left. The feature is then finished, or goes to `/finalize` for its screenshots.
 
 ## Using it in a project
 Every project uses this repository as it is, as a git submodule at `.claude/skills`, so the method is one for all of them and changes in one place:

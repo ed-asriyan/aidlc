@@ -28,7 +28,7 @@ The changed stories, their end-to-end tests and the design: the uncommitted diff
 
 ## Exit check
 1. The tests compile (the project's command for compiling tests without running them), and outside the test files the diff of this stage is stubs only. The glue check of *Workflow* passes.
-2. The project's test command: the new tests **fail**, by the stubs or by failed assertions. List which fail and how. A new test that passes needs a reason (see the last rule).
+2. The project's test command: the new tests **fail**, by the stubs or by failed assertions. List which fail and how.
 3. Run the coverage script as *Workflow* gives it and confirm every story changed in stage 1 is cited by a unit test, unless *Workflow* says it is not testable by unit tests by nature.
 
 ## Finish

@@ -12,9 +12,7 @@ You are doing **only** the user-stories stage of the process in `METHOD.md` (`.c
 The project's own values — where the stories are, how a story id looks, how stories are written there — are in `AGENTS.md` *Workflow*. Read it first, and `design/README.md` *Overview* and *Components*, so the stories use the system's terms. If they do not say something this skill needs, ask the maintainer.
 
 ## Scope
-- Edit the stories document.
-- If you renumber stories, also update the references to the old ids wherever they are (code comments, tests, other docs). No other change.
-- Touch nothing else: no design, no ports, no schema, no code, no tests.
+- Edit the stories document, and nothing else but the references to a renumbered id.
 
 ## Steps
 1. Read the stories document in full, so the new stories stay consistent with the rest.
@@ -36,9 +34,8 @@ The project's own values — where the stories are, how a story id looks, how st
    - The exact wording of any text that matters is written out in the story itself; don't send the reader to another story for "the same reply".
    - Where an action leads is written out exactly: the address of the page it opens, the chat it opens, the link it follows, not just "the settings page".
    - A link the person sees is written as a Markdown link, its text and where it leads, `[text](https://example.com/path)`, inside the quoted text it belongs to.
-5. Write the stories as the current intended behaviour: rewrite or remove stories that no longer apply, don't keep history. A removed or renamed behaviour is simply not mentioned: never write that it "no longer exists", "was replaced" or "is gone".
-6. A new flow gets a new id; never renumber to make room. If you do renumber, grep the repository for every old id and list the test files a later stage will have to update.
-7. If the request does not change behaviour (a refactoring, a rename in code), say so and change nothing.
+5. Rewrite or remove the stories that no longer apply.
+6. A new flow gets a new id; never renumber to make room. If you do renumber, update every reference to the old ids in the repository (code comments, tests, other docs), and list the test files among them.
 
 ## Finish
 Run `.claude/skills/stories/scripts/story_format.py <stories document> '<story id regex>'` (both from *Workflow*): it checks the sentence of every story, and must report none out of shape — fix each it reports, the stories this request did not touch included. Whether what is under a sentence holds a further action it cannot tell: read every story you wrote for that yourself.

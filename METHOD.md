@@ -32,7 +32,7 @@ The code is in `src/`, laid out the same in every project: each component in `sr
 - **The composition root** makes the instances and the glue, and starts the drivers, a scheduled one on its schedule; it is the only code that knows every component, and it decides nothing either.
 - **Each component is tested alone**, through its inbound port, with fakes of its own outbound port; components meet only in the end-to-end tests.
 
-So the design a maintainer reviews is the components' ports and the glue between them. A call the glue cannot carry as one call with same-named fields is a change to the ports, never a decision made in the glue. Whether two components call each other both ways is the design's to decide.
+So the design a maintainer reviews is the components' ports and the glue between them. A call the glue cannot carry as one call with same-named fields is a change to the ports, never a decision made in the glue.
 
 ## The skills
 Each stage is a skill in `.claude/skills/`, started by the maintainer: `/stories`, `/ux`, `/e2e-tests`, `/design`, `/unit-tests`, `/implement`, `/finalize`; `/screenshots` shows the user interface in the chat at any time. A skill does its own stage only, within the files it names, and stops for review; **never start the next stage on your own**, and never do a stage's work outside its skill. A stage with nothing to change says so instead of inventing work. `/coverage` checks, at any time, which stories the tests do not really cover.
