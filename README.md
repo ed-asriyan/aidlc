@@ -106,17 +106,14 @@ How the project is built, in this form and nothing else; the skills refer to its
 - `## Overview`, and right under it one Mermaid diagram of every app and every component:
   - an app is a subgraph, a large box;
   - a component is a square box (`id[name]`), drawn in every app it is in, once per app: a component in three apps is three boxes. What keeps data (a database) is a component too, square like the rest;
-  - a third party is a hexagon (`id{{name}}`) outside the apps, drawn once, joined by an arrow from each component that reaches it;
   - a person who uses a user interface is a rounded box (`id(name)`) outside the apps, joined by a line (`---`) to the component whose interface they use;
-  - a component's outbound port is a solid arrow to each component the glue makes it of, labelled with the number of functions it takes of it; a driver is a dotted arrow from the component it reads to the one it passes on to, labelled with its two functions; the glue across the network is a dotted arrow, labelled with the function it carries. Two components that call each other have an arrow each way.
+  - a component's outbound port is a solid arrow to each component the glue makes it of, labelled with the number of functions it takes of it; a driver is a dotted arrow from the component it reads to the one it passes on to, labelled with its two functions; the glue across the network is a dotted arrow, labelled with the number of functions it carries. Two components that call each other have an arrow each way.
 - `## Components`, and under it one `### <name>` per component, a card of these five, in this order:
   - **Responsible for:** what it decides, keeps or does;
   - **Not responsible for:** what a reader might expect of it, and which component does it;
   - **Inbound:** the functions of its inbound port, as a list;
   - **Outbound:** the functions of its outbound port, as a list, or none;
   - **Stateful:** No; or Yes, and what it keeps and how: where, under which names, in which shape. For a database, what it keeps, and its schema where *Workflow* has a schema snapshot: generated from the migrations and checked by a test, never edited by hand.
-
-  A third party has a card too, `### <name>`: **Third party:** what it is, and the list of what it does that the project uses.
 
 It describes the current design only, and is changed by `/design` with the ports and the glue it describes.
 
