@@ -9,7 +9,7 @@ disable-model-invocation: true
 
 You are doing **only** the unit tests stage of the process in `METHOD.md` (`.claude/skills/METHOD.md`). $ARGUMENTS
 
-Where unit tests live is in `design/README.md` *Source layout*. The project's own values — the stub body, how the schema is regenerated, how a test cites a story, its test helpers, the edge cases its stories have, the commands — are in `AGENTS.md` *Workflow*. Read both first; if they do not say something this skill needs, ask the maintainer.
+The project's own values — where unit tests live, the stub body, how the schema is regenerated, how a test cites a story, its test helpers, the edge cases its stories have, the commands — are in `AGENTS.md` *Workflow*. Read it first; if they do not say something this skill needs, ask the maintainer.
 
 ## Input
 The changed stories, their end-to-end tests and the design: the uncommitted diff of the stories document, the end-to-end tests, `design/README.md`, the ports and the migration. The design stage leaves the code not compiling where it no longer fits the new ports, and its finish lists what the change reaches. If the diff is empty, ask the maintainer what this is about. Read the existing tests next to the code you test, and reuse their fakes and helpers.

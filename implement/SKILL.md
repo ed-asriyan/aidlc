@@ -9,7 +9,7 @@ disable-model-invocation: true
 
 You are doing **only** the implementation stage of the process in `METHOD.md` (`.claude/skills/METHOD.md`). $ARGUMENTS
 
-Read `design/README.md` first: the rules of its *Overview* hold for every line you write, and *Source layout* says where each kind of code goes. The project's own values — the commands, the stub body, which parts of the code only this stage writes — are in `AGENTS.md` *Workflow*.
+Read *Components and glue* in `METHOD.md` and `design/README.md` first: the method's rules hold for every line you write, and each component does what its card says and nothing it says it is not responsible for. The project's own values — where each kind of code goes, the commands, the stub body, which parts of the code only this stage writes — are in `AGENTS.md` *Workflow*.
 
 ## Input
 The stories, the user interface from stage 2 with its stubs and its temporary code (for a project with one), their end-to-end tests, the design (`design/README.md`, the ports, the migration), the stubs and the unit tests: the uncommitted diff. Start from the project's test commands to see what fails.
