@@ -29,7 +29,7 @@ How the project is built, in this form and nothing else; the skills refer to its
   - **Outbound:** the functions of its outbound port, as a list, or none;
   - **Stateful:** No; or Yes, and what it keeps and how: where, under which names, in which shape. For a database, what it keeps, and its schema where *Workflow* has a schema snapshot: generated from the migrations and checked by a test, never edited by hand.
 
-It describes the current design only, and only this stage changes it, with the ports and the glue it describes.
+It describes the current design only, and only this stage changes it, with the ports and the glue it describes. `.claude/skills/design/scripts/design_format.py design/README.md src/components` checks this form, and that the components drawn, the cards and the directories of `src/components/` are the same.
 
 ## Input
 The stories changed by stage 1, the user interface from stage 2 with its stubs (for a project with one), and their end-to-end tests from stage 3: the uncommitted diff (if empty, the last commits that touched the stories, or ask the maintainer which stories this is about). Read those stories in full, the ports of every component they concern, the glue that joins them, and the schema (in `design/README.md`, the card of the component that keeps it).
@@ -49,7 +49,8 @@ Everything else stays as it is, even where it no longer compiles against the new
 ## Exit check
 1. The diff touches only `design/README.md`, the ports, the glue, the new migration and, where it was missing, the architecture check.
 2. The architecture check of *Workflow*: the ports and the glue keep the rules of *Components and glue*. If the project has none, or none for a language the code is in, write it first (`METHOD.md` *Components and glue*).
-3. Run the project's build command: the ports and the glue themselves must have no errors of their own (syntax, an unknown type, a field the copies do not share). The errors elsewhere are the change's reach; keep them for the finish.
+3. `.claude/skills/design/scripts/design_format.py design/README.md src/components` reports no break: fix each it reports, those this change did not make included.
+4. Run the project's build command: the ports and the glue themselves must have no errors of their own (syntax, an unknown type, a field the copies do not share). The errors elsewhere are the change's reach; keep them for the finish.
 
 ## Finish
 Show the diff, then a short list per changed story: which component owns it, which ports and types serve it, which tables and columns it stores. Name what the ports cannot show and you had to decide: which component provides each new outbound function, what drives a component that no other calls (a driver, its source, its schedule), and a rule the schema enforces. Then **what the change reaches**: from the build errors and a search for the changed names, the implementors and callers that no longer fit and the tests that use them, by component. Then **stop**. The next stage is `/unit-tests`, run by the maintainer after review.
