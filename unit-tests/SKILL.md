@@ -21,13 +21,13 @@ The changed stories, their end-to-end tests and the design: the uncommitted diff
 
 ## Rules
 - Every test cites the story it checks, in the project's style. A test of a rule no story states (a schema constraint, a protocol limit) says in a comment which rule it checks and why it exists.
-- Test each component alone: through its inbound port, with fakes of its own outbound port, and its pure functions; never two components together, which is what the end-to-end tests do. A component that keeps a database is tested against the real one, as the project's test helpers set it up. The glue has no unit tests: the glue check of *Workflow* keeps its form.
+- Test each component alone: through its inbound port, with fakes of its own outbound port, and its pure functions; never two components together, which is what the end-to-end tests do. A component that keeps a database is tested against the real one, as the project's test helpers set it up. The glue has no unit tests: the architecture check of *Workflow* keeps its form.
 - Cover each changed story's main case and its edge cases, those *Workflow* lists included; pass "now" in for every time boundary.
 - Assert observable results — return values, notifications sent, rows stored, exact texts where the story gives a wording — not internal calls.
 - A test of behaviour that already works and is unchanged is fine to add, but say so: it will pass now.
 
 ## Exit check
-1. The tests compile (the project's command for compiling tests without running them), and outside the test files the diff of this stage is stubs only. The glue check of *Workflow* passes.
+1. The tests compile (the project's command for compiling tests without running them), and outside the test files the diff of this stage is stubs only. The architecture check of *Workflow* passes; if the project has none, or none for a language the code is in, write it first (`METHOD.md` *Components and glue*).
 2. The project's test command: the new tests **fail**, by the stubs or by failed assertions. List which fail and how.
 3. Run the coverage script as *Workflow* gives it and confirm every story changed in stage 1 is cited by a unit test, unless *Workflow* says it is not testable by unit tests by nature.
 

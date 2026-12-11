@@ -77,7 +77,7 @@ Started once the unit tests are reviewed: they compile against the ports, with s
 - in each app, the composition root;
 - what *Workflow* says only the implementation writes (the texts, say), and the removal of code a removed feature no longer needs.
 
-It changes no test, no port, no glue and no migration, and for a project with a user interface it changes nothing a person sees: what needs one of those stops it, and the maintainer decides. It stops with the implementation summarised per component, and the exit checks: the unit tests, the end-to-end tests (screenshots ignored), the lint, the glue check, and no stub left. The feature is then finished, or goes to `/finalize` for its screenshots.
+It changes no test, no port, no glue and no migration, and for a project with a user interface it changes nothing a person sees: what needs one of those stops it, and the maintainer decides. It stops with the implementation summarised per component, and the exit checks: the unit tests, the end-to-end tests (screenshots ignored), the lint, the architecture check, and no stub left. The feature is then finished, or goes to `/finalize` for its screenshots.
 
 ## Using it in a project
 Every project uses this repository as it is, as a git submodule at `.claude/skills`, so the method is one for all of them and changes in one place:
@@ -123,7 +123,7 @@ The project's values the skills use:
 - **Stories:** the stories document, the story id format and its regex, how a story is written there.
 - **UX:** which code is the user interface, how to run it locally and at which address, and how a screen or a state is reached; or that the project has no user interface.
 - **Components:** what a component is in the project's language (or each of its languages): the files of its ports, what it shows, how it is made, and where its tests from outside are.
-- **Glue:** each app's glue, its drivers and its composition root, and the command that checks the rules of [`METHOD.md`](METHOD.md) *Components and glue* on the source.
+- **Glue:** each app's glue, its drivers and its composition root, and the one command that runs the project's architecture check, `architecture/` ([`METHOD.md`](METHOD.md) *Components and glue*).
 - **Stub body:** what a body that is not implemented yet is (`todo!()`, `raise NotImplementedError`, …).
 - **Schema snapshot:** where the generated whole schema is (in `design/README.md`, the card of the component that keeps it), and the command that regenerates it.
 - **Tests:** where the unit tests live, how a unit test cites its story, where a component's fakes of its outbound port are, the test helpers, the edge cases the stories have.

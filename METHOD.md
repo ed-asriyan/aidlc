@@ -21,7 +21,7 @@ If a later stage needs to deviate from an earlier one, the earlier stage's artef
 Write only what is true now, in the stories, the design, code comments and test names. When something is removed or renamed, delete every mention of it: never write that a screen, command, rule or type "no longer exists", "was replaced by", "is gone" or "used to", and never explain a decision by the old state of things.
 
 ## Components and glue
-Every project is built the same way: its code is components, joined by glue. Its *Workflow* says what a component and the glue are in its language, and the command that checks the rules below on the source; its `design/README.md` is its apps, its components and the glue between them, in the form [`README.md`](README.md) gives, and retells none of the rules below.
+Every project is built the same way: its code is components, joined by glue. Its *Workflow* says what a component and the glue are in its language, and the command of its architecture check; its `design/README.md` is its apps, its components and the glue between them, in the form [`README.md`](README.md) gives, and retells none of the rules below.
 
 The code is in `src/`, laid out the same in every project: each component in `src/components/<name>/`, and each app — a thing that runs and is deployed on its own — in `src/apps/<name>/`, its composition root and its glue. A component may be in several apps. Where a platform wants the code at a path of its own, the deployment links it there.
 
@@ -33,6 +33,8 @@ The code is in `src/`, laid out the same in every project: each component in `sr
 - **Across the network**, when a component and a provider of its outbound port are in different apps, the glue is in two halves: in the component's app, its outbound function is one request; in the provider's app, that request is answered by one call of its inbound function. The request and its answer are the glue's types, which the two halves may share; the components still share none.
 - **The composition root** makes the instances and the glue, and starts the drivers, a scheduled one on its schedule; it is the only code that knows every component, and it decides nothing either.
 - **Each component is tested alone**, through its inbound port, with fakes of its own outbound port; components meet only in the end-to-end tests.
+
+**The architecture check** is the project's own code: in `architecture/` at the project's root, one check per language of its code, each reading every component and app in `src/` written in that language and failing on every break of the rules above it can see on the source. What is particular to the project (a component tested only end to end, a crate allowed in a pure component) is written in the check, not here. A skill that needs it and finds none, or finds one blind to a language the code is in, writes it first, as its first change.
 
 So the design a maintainer reviews is the components' ports and the glue between them. A call the glue cannot carry as one call with same-named fields is a change to the ports, never a decision made in the glue.
 

@@ -30,7 +30,8 @@ Everything else stays as it is, even where it no longer compiles against the new
 
 ## Exit check
 1. The diff touches only `design/README.md`, the ports, the glue and the new migration.
-2. Run the project's build command: the ports and the glue themselves must have no errors of their own (syntax, an unknown type, a field the copies do not share). The errors elsewhere are the change's reach; keep them for the finish.
+2. The architecture check of *Workflow*: the ports and the glue keep the rules of *Components and glue*. If the project has none, or none for a language the code is in, write it first (`METHOD.md` *Components and glue*).
+3. Run the project's build command: the ports and the glue themselves must have no errors of their own (syntax, an unknown type, a field the copies do not share). The errors elsewhere are the change's reach; keep them for the finish.
 
 ## Finish
 Show the diff, then a short list per changed story: which component owns it, which ports and types serve it, which tables and columns it stores. Name what the ports cannot show and you had to decide: which component provides each new outbound function, what drives a component that no other calls (a driver, its source, its schedule), and a rule the schema enforces. Then **what the change reaches**: from the build errors and a search for the changed names, the implementors and callers that no longer fit and the tests that use them, by component. Then **stop**. The next stage is `/unit-tests`, run by the maintainer after review.

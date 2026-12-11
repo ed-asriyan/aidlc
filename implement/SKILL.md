@@ -25,7 +25,7 @@ The stories, the user interface from stage 2 with its stubs and its temporary co
 ## Exit check
 1. The project's test command: all unit tests pass, old and new.
 2. The project's end-to-end command (with screenshots ignored, when *Workflow* has screenshot tests): all end-to-end tests pass, old and new. If the system cannot run here (no container runtime), say so.
-3. The project's lint command: no new warnings in the code you wrote. The glue check of *Workflow* passes.
+3. The project's lint command: no new warnings in the code you wrote. The architecture check of *Workflow* passes; if the project has none, or none for a language the code is in, write it first (`METHOD.md` *Components and glue*).
 4. A search of the source for the stub body, and for the stubs and temporary code of stage 2: nothing left from this feature.
 
 ## Finish
