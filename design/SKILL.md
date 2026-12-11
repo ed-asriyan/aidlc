@@ -16,18 +16,20 @@ Read *Components and glue* in `METHOD.md`, its form (*The form of `design/README
 ## The form of `design/README.md`
 How the project is built, in this form and nothing else; the skills refer to its parts by name. It retells nothing of `METHOD.md`: a rule the method sets holds as written there, and changes there for every project.
 
-- `# Design`, and under it one sentence: the project follows `METHOD.md` *Components and glue*, linked.
+- `# Design`, and under it one sentence: the project follows `METHOD.md` *Components and glue*, linked. After it, where the project has them, the rules every component keeps that the method does not set (how time is passed, what runs at once), in paragraphs or lists, with no heading.
 - `## Overview`, and right under it one Mermaid diagram of every app and every component:
   - an app is a subgraph, a large box;
   - a component is a square box (`id[name]`), drawn in every app it is in, once per app: a component in three apps is three boxes. What keeps data (a database) is a component too, square like the rest;
   - a person who uses a user interface is a rounded box (`id(name)`) outside the apps, joined by a line (`---`) to the component whose interface they use;
-  - a component's outbound port is a solid arrow to each component the glue makes it of, labelled with the number of functions it takes of it; a driver is a dotted arrow from the component it reads to the one it passes on to, labelled with its two functions; the glue across the network is a dotted arrow, labelled with the number of functions it carries. Two components that call each other have an arrow each way.
+  - a component's outbound port is a solid arrow to each component the glue makes it of, labelled with the number of functions it takes of it; a driver is a dotted arrow from the component it reads to the one it passes on to, labelled with its two functions, and a driver that only makes one call on a schedule is a dotted arrow from that component to itself, labelled with its schedule and the function; the glue across the network is a dotted arrow, labelled with the number of functions it carries. Two components that call each other have an arrow each way.
 - `## Components`, and under it one `### <name>` per component, a card of these five, in this order:
   - **Responsible for:** what it decides, keeps or does;
   - **Not responsible for:** what a reader might expect of it, and which component does it;
   - **Inbound:** the functions of its inbound port, as a list;
   - **Outbound:** the functions of its outbound port, as a list, or none;
   - **Stateful:** No; or Yes, and what it keeps and how: where, under which names, in which shape. For a database, what it keeps, and its schema where *Workflow* has a schema snapshot: generated from the migrations and checked by a test, never edited by hand.
+
+  After the five, what a reader of the component needs beyond them — how it is built inside, the steps to add a kind of thing to it — in paragraphs or lists, with no heading.
 
 It describes the current design only, and only this stage changes it, with the ports and the glue it describes. `.claude/skills/design/scripts/design_format.py design/README.md src/components` checks this form, and that the components drawn, the cards and the directories of `src/components/` are the same.
 
