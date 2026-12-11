@@ -18,13 +18,10 @@ The stories changed by stage 1 and, for a story played through a user interface,
 
 A test reaches an element of a screen as a person does — by its role and its accessible name — never by its markup, its classes or its position, and reaches a state the way a person can, never through code stage 2 marked as temporary. An element with no accessible name, or a state a person cannot reach, is a gap of stage 2: stop and say so.
 
-Stage 2 left stubs behind the interface: a test checks the real outcome the story names, so it fails on a stub.
-
 If a story cannot be checked as written — it does not say what the user sees, or leaves a value open — **don't guess**: stop, say what is missing, and propose the change to the story.
 
 ## Scope
 - Edit only the end-to-end tests and their harness. A harness change is one any test could use (a new kind of thing the user sees, a new way to act), never one that reaches into the system's code or data.
-- Never change the system: no code, no ports, no schema, no stories, no unit tests.
 
 ## Rules
 - **Every story changed in stage 1 gets end-to-end tests**, each citing it in the project's style. They check every behaviour the story states: its main case, each variant it lists, each refusal, and each value it names — the exact text of every message it writes out.

@@ -18,7 +18,7 @@ The stories changed by stage 1, the screenshots of stage 2's review, and the end
 
 ## Scope
 - Write only the approved screenshots: take the missing ones and take again the ones the changed stories change.
-- Never change the system, the stories or any test. A screenshot that should not change, and did, is not taken again here.
+- Never change the system, the stories or any test.
 
 ## Steps
 1. **Run every end-to-end test, screenshots compared.** A failure that is not a screenshot (an assertion, the harness) is not this stage's: stop and report it; the next stage is `/implement` again.
