@@ -123,7 +123,7 @@ The project's values the skills use:
 - **Stories:** the stories document, the story id format and its regex, how a story is written there.
 - **UX:** which code is the user interface, how to run it locally and at which address, and how a screen or a state is reached; or that the project has no user interface.
 - **Components:** what a component is in the project's language (or each of its languages): the files of its ports, what it shows, how it is made, and where its tests from outside are.
-- **Glue:** each app's glue, its drivers and its composition root, and the one command that runs the project's architecture check, `architecture/` ([`METHOD.md`](METHOD.md) *Components and glue*).
+- **Glue:** each app's glue, its drivers and its composition root, and the one command that runs the project's architecture check, `src/architecture-test/` ([`METHOD.md`](METHOD.md) *Components and glue*).
 - **Stub body:** what a body that is not implemented yet is (`todo!()`, `raise NotImplementedError`, …).
 - **Schema snapshot:** where the generated whole schema is (in `design/README.md`, the card of the component that keeps it), and the command that regenerates it.
 - **Tests:** where the unit tests live, how a unit test cites its story, where a component's fakes of its outbound port are, the test helpers, the edge cases the stories have.

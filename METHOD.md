@@ -23,7 +23,7 @@ Write only what is true now, in the stories, the design, code comments and test 
 ## Components and glue
 Every project is built the same way: its code is components, joined by glue. Its *Workflow* says what a component and the glue are in its language, and the command of its architecture check; its `design/README.md` is its apps, its components and the glue between them, in the form [`README.md`](README.md) gives, and retells none of the rules below.
 
-The code is in `src/`, laid out the same in every project: each component in `src/components/<name>/`, and each app — a thing that runs and is deployed on its own — in `src/apps/<name>/`, its composition root and its glue. A component may be in several apps. Where a platform wants the code at a path of its own, the deployment links it there.
+The code is in `src/`, laid out the same in every project: each component in `src/components/<name>/`, each app — a thing that runs and is deployed on its own — in `src/apps/<name>/`, its composition root and its glue, and the architecture check in `src/architecture-test/`. A component may be in several apps. Where a platform wants the code at a path of its own, the deployment links it there.
 
 - **A component** offers one flat list of functions, its inbound port, and declares the functions it needs from outside as another, its outbound port, with the value types they exchange. Nothing else of it is visible from outside. It is made as an instance, from an implementation of its outbound port (`new(outbound) -> inbound`), as many as are asked for. A component that needs nothing from outside has no outbound port.
 - **A port never throws**, rejects or panics: what can fail gives a result that says so, and what is thrown behind a port is caught there.
@@ -34,7 +34,7 @@ The code is in `src/`, laid out the same in every project: each component in `sr
 - **The composition root** makes the instances and the glue, and starts the drivers, a scheduled one on its schedule; it is the only code that knows every component, and it decides nothing either.
 - **Each component is tested alone**, through its inbound port, with fakes of its own outbound port; components meet only in the end-to-end tests.
 
-**The architecture check** is the project's own code: in `architecture/` at the project's root, one check per language of its code, each reading every component and app in `src/` written in that language and failing on every break of the rules above it can see on the source. What is particular to the project (a component tested only end to end, a crate allowed in a pure component) is written in the check, not here. A skill that needs it and finds none, or finds one blind to a language the code is in, writes it first, as its first change.
+**The architecture check** is the project's own code: in `src/architecture-test/`, beside `src/components/` and `src/apps/`, one check per language of its code, each reading every component and app written in that language and failing on every break of the rules above it can see on the source. What is particular to the project (a component tested only end to end, a crate allowed in a pure component) is written in the check, not here. A skill that needs it and finds none, or finds one blind to a language the code is in, writes it first, as its first change.
 
 So the design a maintainer reviews is the components' ports and the glue between them. A call the glue cannot carry as one call with same-named fields is a change to the ports, never a decision made in the glue.
 
