@@ -29,7 +29,7 @@ Change these, and no other file:
 Everything else stays as it is, even where it no longer compiles against the new ports: implementors, callers, applications, adapters, unit tests, end-to-end tests, texts, the composition root. Making it compile again is the next stages' work.
 
 ## Exit check
-1. The diff touches only `design/README.md`, the ports, the glue and the new migration.
+1. The diff touches only `design/README.md`, the ports, the glue, the new migration and, where it was missing, the architecture check.
 2. The architecture check of *Workflow*: the ports and the glue keep the rules of *Components and glue*. If the project has none, or none for a language the code is in, write it first (`METHOD.md` *Components and glue*).
 3. Run the project's build command: the ports and the glue themselves must have no errors of their own (syntax, an unknown type, a field the copies do not share). The errors elsewhere are the change's reach; keep them for the finish.
 
