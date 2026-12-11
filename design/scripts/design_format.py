@@ -7,6 +7,7 @@ The document is, in this order and nothing else:
 
     # Design
     <one sentence: the project follows METHOD.md *Components and glue*, linked>
+    <the rules every component keeps, if any: paragraphs or lists>
     ## Overview
     <one Mermaid flowchart of every app and every component>
     ## Components
@@ -16,6 +17,7 @@ The document is, in this order and nothing else:
     **Inbound:** …
     **Outbound:** … or none.
     **Stateful:** No. or Yes. …
+    <what a reader needs beyond them, if anything: paragraphs or lists>
 
 In the diagram an app is a subgraph; a component is a square box, `id[name]`,
 inside an app; a person is a rounded box, `id(name)`, outside the apps, joined
@@ -23,6 +25,8 @@ by `---` to a component. A solid arrow between components is labelled with a
 number of functions; a dotted one, a driver or the glue across the network, is
 labelled. The components the diagram draws are the cards, and, when the
 components dir is given, its directories.
+
+No headings but these.
 
 Prints each break of this form, with its line and why, and exits 1 if there is
 any.
@@ -191,11 +195,14 @@ def check(lines: list[str], components_dir: str | None) -> list[tuple[int, str]]
         end = next((n for n, lv, _ in headings if n > at and lv <= 2), len(lines) + 1)
         return at, end
 
-    # The sentence under the title.
+    # The sentence under the title, then the rules every component keeps.
     first = level2[0][0] if level2 else len(lines) + 1
+    for n, lv, t in headings:
+        if 1 < n < first:
+            err(n, f'"{"#" * lv} {t}": what is under # Design has no heading')
     intro = [l.strip() for l in lines[1 : first - 1] if l.strip()]
-    if len(intro) != 1:
-        err(2, "under # Design is not one paragraph of one line")
+    if not intro:
+        err(2, "under # Design is no sentence")
     elif "METHOD.md" not in intro[0] or "Components and glue" not in intro[0] or "](" not in intro[0]:
         err(2, "the sentence under # Design does not link METHOD.md *Components and glue*")
     elif re.search(r"[.!?] +[A-Z]", re.sub(r"\]\([^)]*\)", "]", intro[0]).rstrip(".")):
