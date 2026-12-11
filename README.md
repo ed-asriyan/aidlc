@@ -1,59 +1,74 @@
 # aidlc
-**aidlc** is a method for building software with an AI coding agent, and the [Claude Code](https://claude.com/claude-code) skills that carry it out. It is for a person who keeps a product and has an agent write most of it: the person decides what the product should do and how it is built, and the agent writes the rest, one reviewed step at a time.
+**aidlc** is a method for building software with an AI coding agent, packaged as [Claude Code](https://claude.com/claude-code) skills. The maintainer decides what the product does and how it is built; the agent writes it, one reviewed stage at a time.
 
-The trouble it answers: an agent asked for a feature in one go writes code that matches the request as it read it, and nobody can tell what else changed or what still works. Here a feature is never asked for in one go. It is described first, from several sides — what the people who use it see, what it looks like, what tests prove, what parts it is made of — each side written and reviewed on its own, and only then turned into code that has to agree with all of them.
+**Why.** Asked for a feature in one go, an agent writes code that matches the request as it read it, and no one can tell what else changed. Here a feature is first described from several sides — what users see, what it looks like, what tests prove, what it is made of — each reviewed on its own, and only then written as code that must agree with all of them.
 
-In practice it is a folder of skills that a project adds as a git submodule ([*Using it in a project*](#using-it-in-a-project)). The maintainer types `/stories`, reviews what the agent wrote, types `/e2e-tests`, reviews, and so on through seven stages; the agent does one stage and stops. Why the stages are these and in this order is the idea below.
+**How.** Add this repository to a project as a git submodule ([below](#using-it-in-a-project)). Type `/stories`, review; `/ux`, review; and so on through seven stages. The agent does one stage and stops.
 
 ## Projections
-A product has more dimensions than any text can hold. A description of it, in words, a picture or a test, is a projection: one side of it, seen from one direction, flattened onto one plane. A cylinder seen from the side is a rectangle and seen from above is a circle; neither is the cylinder, and neither alone tells it from a box or a ball, but the two together leave one shape it can be.
+A product has more dimensions than any description can hold. Every description — a story, a screenshot, a test, a diagram — is a projection: the product seen from one side. A cylinder is a rectangle from the side and a circle from above; neither alone is the cylinder, but together they leave only one shape it can be.
 
 <p align="center"><img src="images/projections.svg" alt="One cylinder, seen from the side as a rectangle and from above as a circle" width="760"></p>
 
-So the method describes a product from several sides at once, and the more sides agree, the less room is left for it to be something other than what was meant. The product itself is its code: what it does is what the code does. Every other artefact of a project is a projection of it:
+So every feature is described from several sides, and the code has to agree with all of them:
 
-| Projection | What it says of the product | |
+| Projection | What it says of the product | Kind |
 |---|---|---|
-| The stories | what it does, as the people who use it see it | wanted |
-| The user experience | what it looks like: every screen, element and state | wanted, then held by its approved screenshots |
-| The end-to-end tests | what it is guaranteed to do, played from outside against the running system | guaranteed |
-| The design | what it is made of: its apps, their components, the ports of each and the glue between them | wanted, its form held by the compiler and the architecture check |
-| The unit tests | what each component is guaranteed to do, alone | guaranteed |
-| The implementation | the code: what it does in fact | the product itself |
+| Stories | what it does, as its users see it | wanted |
+| User experience | what it looks like: every screen and state (none if the product has no graphical interface) | wanted, then held by approved screenshots |
+| End-to-end tests | what it is proven to do, from outside, on the running system | guaranteed |
+| Design | what it is made of: components, their ports, the glue between them | wanted, its form held by the compiler and the architecture check |
+| Unit tests | what each component is proven to do, alone | guaranteed |
+| Implementation | the code: what it does in fact | the product itself |
 
-A projection says either what is wanted or what is guaranteed, and the two can differ: the stories say what the product should do, the end-to-end tests what it is shown to do, and only what a test plays is shown. `/coverage` measures that gap, story by story.
+Wanted and guaranteed can differ: only what a test plays is proven. `/coverage` shows the gap, story by story.
 
-The idea is close to Kruchten's [4+1 view model](https://en.wikipedia.org/wiki/4%2B1_architectural_view_model) ([the paper](https://arxiv.org/abs/2006.04975)), where several views of one architecture each answer one kind of concern, and scenarios tie them together. Here the projections are of the whole product, not of its architecture alone, half of them are guarantees a machine checks, and the stories play the scenarios' part: every test names the story it plays.
+The idea is close to Kruchten's [4+1 view model](https://en.wikipedia.org/wiki/4%2B1_architectural_view_model), but its views are of the whole product rather than its architecture, half of them are checked by a machine, and the stories play the part of its scenarios: every test cites the story it plays.
 
-## A change, projection by projection
-A new feature changes the product, so it changes every projection it shows in. They are changed one at a time, from the outside in, and each is reviewed by the maintainer before the next one starts ([`METHOD.md`](METHOD.md)):
+## The stages
+A feature changes every projection it shows in. They are changed one at a time, from the outside in: each stage is a skill the maintainer starts, and it stops for review before the next. Each is written against the ones before it only, so none is fitted to the code afterwards; the feature is done when all of them agree with the code. The rules are in [`METHOD.md`](METHOD.md).
 
-1. the stories: what the product should now do;
-2. the user experience: what it should now look like;
-3. the end-to-end tests: the guarantee of the new stories, from outside; they know nothing of the code, so they come before the design, and they fail;
-4. the design: what the product is now made of, the ports and the glue;
-5. the unit tests: the guarantee of each component's part, against its ports alone; they fail;
-6. the implementation: the code, until every test passes;
-7. the approved screenshots: the user experience as built, held from then on.
+### 1. Stories — `/stories`
+The changed behaviour in `stories/README.md`, as a user sees it: what they do, with real values, and what they get back, word for word. The stories say what the product is meant to do now; what no longer applies is deleted.
 
-Each projection is written against the ones before it alone, so none is fitted to the code after the fact: the change is done when every projection agrees with the code. Each stage is a Claude Code skill, started by the maintainer and stopping for review:
+### 2. User experience — `/ux`
+The interface built for real — every screen, element and state the stories need, its texts and look finished — with stubs behind it. Reviewed by using it and with `/screenshots`. Skipped when the product has no graphical interface.
 
-| Skill | Stage | Changes |
-|---|---|---|
-| `/stories` | 1. user stories | the stories document |
-| `/ux` | 2. user experience | the user interface, for real: every screen, element and state the stories need, with stubs behind it; shown with `/screenshots` and reviewed by using it; nothing to do for a project without a user interface |
-| `/e2e-tests` | 3. end-to-end tests | the end-to-end tests and their harness: each changed story played by a user against the whole running system, with the points where it compares a screen where the project has screenshot tests; the new tests fail |
-| `/design` | 4. design | the ports, the glue, a new migration, and `design/README.md` with them; nothing else, even if the rest stops compiling |
-| `/unit-tests` | 5. unit tests | stub bodies so the code compiles again, the regenerated schema, and the unit tests of each component alone; the new tests fail |
-| `/implement` | 6. implementation | everything else; all unit and end-to-end tests pass, screenshots ignored |
-| `/finalize` | 7. finalize | the approved screenshots: the ones the feature adds or changes, taken once it is implemented, judged by a subagent and shown; every other screen must be as it was; nothing to do for a project without screenshot tests |
-| `/screenshots` | any time, read-only | nothing: sends screenshots of the user interface, on a computer and a phone, to the chat |
-| `/coverage` | any time, read-only | nothing: reports the stories the tests do not really check, per level |
+### 3. End-to-end tests — `/e2e-tests`
+Each changed story played from outside, against the whole system as it is deployed, through the client a user has; where a story shows a screen, the test compares it with its approved screenshot. The tests know nothing of the code, so they come before the design. They fail: nothing is built yet.
 
-The skills hold nothing particular to one project: what they need from it is the two files below. A project without a user interface says so there, and `/ux`, `/finalize` and `/screenshots` then have nothing to do; one without screenshot tests skips their parts of `/e2e-tests` and `/implement`.
+### 4. Design — `/design`
+How the feature is built, as real code and nothing else: the ports of each component it reaches, the glue between them, a migration if the stored data changes, and `design/README.md`. The rest of the code may stop compiling. This is the stage where the maintainer decides the architecture.
+
+Every project is built the same way ([`METHOD.md`](METHOD.md) *Components and glue*). A component offers its functions as an inbound port and declares what it needs as an outbound port; it depends on no other component. An app's glue implements one component's outbound port with others' inbound ports, one call per function, and decides nothing; its composition root makes them all. The project's architecture check, in `src/architecture-test/`, keeps these rules on the source.
+
+```mermaid
+flowchart LR
+  subgraph app["an app, in src/apps"]
+    root["composition root"]
+    glue["glue"]
+  end
+  a["component A"] -- "its outbound port" --> glue
+  glue -- "B's inbound port" --> b["component B"]
+  root -. "makes" .-> a
+  root -. "makes" .-> b
+  root -. "makes, starts its drivers" .-> glue
+```
+
+### 5. Unit tests — `/unit-tests`
+Stub bodies, so the code compiles against the new ports, and unit tests of each component alone: through its inbound port, with fakes of its outbound port. They fail.
+
+### 6. Implementation — `/implement`
+Everything else, until every unit and end-to-end test passes, screenshots ignored. It changes no test, port, glue or migration: if the code needs one, it stops and the maintainer decides.
+
+### 7. Finalize — `/finalize`
+The screenshots the feature adds or changes, taken and judged against the stories by a subagent, then shown for approval. Any other screen that changed is a regression: back to stage 6. Skipped when the product has no graphical interface.
+
+### Any time
+`/screenshots` sends the interface's screenshots, on a computer and a phone, to the chat. `/coverage` lists the stories the tests do not really check.
 
 ## A project's repository
-Every project that uses the method is laid out the same way, so an agent finds each thing at the same place in all of them:
+Every project is laid out the same way, so an agent finds each thing at the same place:
 
 ```
 CLAUDE.md                     loads the method and the project's guide (@.claude/skills/METHOD.md, @AGENTS.md)
@@ -75,46 +90,10 @@ src/                          the code
     <entry point>             the composition root: one instance of each component, the glue, the drivers started
     glue/                     each component's outbound port, made of the inbound ports that provide it;
                               the drivers that pass one component's events on to another; the converters
+  architecture-test/          the architecture check: the rules of components and glue, on the source, per language
 ```
 
-Besides these, a project has the files its build and deployment need at the places their tools look for them: a `Dockerfile` and compose files, a workspace manifest, a platform's configuration.
-
-An app joins its components only through its glue, and the glue decides nothing ([`METHOD.md`](METHOD.md) *Components and glue*):
-
-```mermaid
-flowchart LR
-  subgraph app["an app, in src/apps"]
-    root["composition root"]
-    glue["glue"]
-  end
-  a["component A"] -- "its outbound port" --> glue
-  glue -- "B's inbound port" --> b["component B"]
-  root -. "makes" .-> a
-  root -. "makes" .-> b
-  root -. "makes, starts its drivers" .-> glue
-```
-
-## The stages
-What each stage does, as the maintainer sees it: what they start it with, what the agent changes, and what they review before starting the next.
-
-### 4. Design: `/design`
-Started once the end-to-end tests of the changed stories are reviewed. The agent decides, by `design/README.md` *Components*, which component owns each changed story, and writes the interface the stories need, as real code, and nothing else:
-
-- in `src/components/<component>/ports.<ext>`, the new and changed functions of the component's inbound and outbound ports and the value types they exchange, each component with its own copy of a type it shares with another;
-- in `src/apps/<app>/glue/`, for each new outbound function, the glue that carries it: one call of the provider's inbound function and the converters it needs; a driver, for a component that a story makes react to another's event or to a time;
-- a new migration, when the stored data changes;
-- `design/README.md`: the card of each component whose responsibilities or ports change, a card for a new component, and the diagram when the glue changes.
-
-The rest of the code may stop compiling against the new ports. The agent stops with the diff and, per story, the component that owns it, the ports and the tables that serve it, which component provides each new outbound function, and what the change reaches: the code that no longer fits, which the next stages make fit. This is what the maintainer decides on: the ports and the glue are the design, everything behind them is the later stages'.
-
-### 6. Implementation: `/implement`
-Started once the unit tests are reviewed: they compile against the ports, with stub bodies, and fail. The agent writes everything the design left out, until every unit and end-to-end test passes:
-
-- inside each component, behind its inbound port: its application, its pure rules, its adapters of the outside world;
-- in each app, the composition root;
-- what *Workflow* says only the implementation writes (the texts, say), and the removal of code a removed feature no longer needs.
-
-It changes no test, no port, no glue and no migration, and for a project with a user interface it changes nothing a person sees: what needs one of those stops it, and the maintainer decides. It stops with the implementation summarised per component, and the exit checks: the unit tests, the end-to-end tests (screenshots ignored), the lint, the architecture check, and no stub left. The feature is then finished, or goes to `/finalize` for its screenshots.
+Besides these, a project keeps what its build and deployment need where their tools look for it (a `Dockerfile`, compose files, a workspace manifest).
 
 ## Using it in a project
 Every project uses this repository as it is, as a git submodule at `.claude/skills`, so the method is one for all of them and changes in one place:
