@@ -21,7 +21,7 @@ If a later stage needs to deviate from an earlier one, the earlier stage's artef
 Write only what is true now, in the stories, the design, code comments and test names. When something is removed or renamed, delete every mention of it: never write that a screen, command, rule or type "no longer exists", "was replaced by", "is gone" or "used to", and never explain a decision by the old state of things.
 
 ## Components and glue
-Every project is built the same way: its code is components, joined by glue. Its *Workflow* says what a component and the glue are in its language, and the command of its architecture check; its `design/README.md` is its apps, its components and the glue between them, in the form [`README.md`](README.md) gives, and retells none of the rules below.
+Every project is built the same way: its code is components, joined by glue. Its *Workflow* says what a component and the glue are in its language, and the command of its architecture check; its `design/README.md` is its apps, its components and the glue between them, in the form [`/design`](design/SKILL.md) gives, and retells none of the rules below.
 
 The code is in `src/`, laid out the same in every project: each component in `src/components/<name>/`, each app — a thing that runs and is deployed on its own — in `src/apps/<name>/`, its composition root and its glue, and the architecture check in `src/architecture-test/`. A component may be in several apps. Where a platform wants the code at a path of its own, the deployment links it there.
 
@@ -41,7 +41,7 @@ So the design a maintainer reviews is the components' ports and the glue between
 ## The skills
 Each stage is a skill in `.claude/skills/`, started by the maintainer: `/stories`, `/ux`, `/e2e-tests`, `/design`, `/unit-tests`, `/implement`, `/finalize`; `/screenshots` shows the user interface in the chat at any time. A skill does its own stage only, within the files it names, and stops for review; **never start the next stage on your own**, and never do a stage's work outside its skill. A stage with nothing to change says so instead of inventing work. `/coverage` checks, at any time, which stories the tests do not really cover.
 
-The skills hold nothing particular to a project: what they need from it is its *Workflow* and `design/README.md` ([`README.md`](README.md) says what those hold). They are one set for every project, kept in this repository: a change to the method is made here, for every project, never in one project's copy.
+The skills hold nothing particular to a project: what they need from it is its *Workflow*, each skill naming the values it reads there, and `design/README.md`, in the form `/design` gives. They are one set for every project, kept in this repository: a change to the method is made here, for every project, never in one project's copy.
 
 ## Language
 Everything committed is in **English** — code, comments, docs, commit messages — whatever language the conversation with the maintainer happens in. What the product itself speaks is the project's `AGENTS.md`'s.

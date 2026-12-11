@@ -11,7 +11,25 @@ You are doing **only** the design stage of the process in `METHOD.md` (`.claude/
 
 The design is what the maintainer decides on: **which component is responsible for what (`design/README.md` *Components*), how each can be driven and what it needs from outside (its ports), which component provides what another needs (the glue), and how the data is stored (the schema).** Everything behind it is decided by later stages. The ports, the glue and the migration are written as real code, and they are the only code this stage changes, so its diff is the interface change and nothing else.
 
-Read *Components and glue* in `METHOD.md`, the form of `design/README.md` in `README.md` *What a project provides*, and the project's `design/README.md` in full first: its *Overview* is every app, its components and the glue between them, and *Components* says, per component, what it is responsible for and not, its ports and what it keeps. Where the ports, the glue and the migrations are, and what a component is in the project's language, are in `AGENTS.md` *Workflow*, with the project's other values. If they do not say something this skill needs, ask the maintainer.
+Read *Components and glue* in `METHOD.md`, its form (*The form of `design/README.md`*, below), and the project's `design/README.md` in full first: its *Overview* is every app, its components and the glue between them, and *Components* says, per component, what it is responsible for and not, its ports and what it keeps. Where the ports, the glue and the migrations are, and what a component is in the project's language, are in `AGENTS.md` *Workflow*, with the project's other values. If they do not say something this skill needs, ask the maintainer.
+
+## The form of `design/README.md`
+How the project is built, in this form and nothing else; the skills refer to its parts by name. It retells nothing of `METHOD.md`: a rule the method sets holds as written there, and changes there for every project.
+
+- `# Design`, and under it one sentence: the project follows `METHOD.md` *Components and glue*, linked.
+- `## Overview`, and right under it one Mermaid diagram of every app and every component:
+  - an app is a subgraph, a large box;
+  - a component is a square box (`id[name]`), drawn in every app it is in, once per app: a component in three apps is three boxes. What keeps data (a database) is a component too, square like the rest;
+  - a person who uses a user interface is a rounded box (`id(name)`) outside the apps, joined by a line (`---`) to the component whose interface they use;
+  - a component's outbound port is a solid arrow to each component the glue makes it of, labelled with the number of functions it takes of it; a driver is a dotted arrow from the component it reads to the one it passes on to, labelled with its two functions; the glue across the network is a dotted arrow, labelled with the number of functions it carries. Two components that call each other have an arrow each way.
+- `## Components`, and under it one `### <name>` per component, a card of these five, in this order:
+  - **Responsible for:** what it decides, keeps or does;
+  - **Not responsible for:** what a reader might expect of it, and which component does it;
+  - **Inbound:** the functions of its inbound port, as a list;
+  - **Outbound:** the functions of its outbound port, as a list, or none;
+  - **Stateful:** No; or Yes, and what it keeps and how: where, under which names, in which shape. For a database, what it keeps, and its schema where *Workflow* has a schema snapshot: generated from the migrations and checked by a test, never edited by hand.
+
+It describes the current design only, and only this stage changes it, with the ports and the glue it describes.
 
 ## Input
 The stories changed by stage 1, the user interface from stage 2 with its stubs (for a project with one), and their end-to-end tests from stage 3: the uncommitted diff (if empty, the last commits that touched the stories, or ask the maintainer which stories this is about). Read those stories in full, the ports of every component they concern, the glue that joins them, and the schema (in `design/README.md`, the card of the component that keeps it).
