@@ -38,19 +38,24 @@ The interface built for real — every screen, element and state the stories nee
 Each changed story played from outside, against the whole system as it is deployed, through the client a user has; where a story shows a screen, the test compares it with its approved screenshot. The tests know nothing of the code, so they come before the design. They fail: nothing is built yet.
 
 ### 4. Design — `/design`
-How the feature is built, as real code and nothing else: the ports of each component it reaches, the glue between them, a migration if the stored data changes, and `design/README.md`. The rest of the code may stop compiling. This is the stage where the maintainer decides the architecture.
+How the feature is built, as real code and nothing else: the ports of each component it reaches, the glue between them, a migration if the stored data changes, and `design/README.md`. The rest of the code may stop compiling. This is the stage where the maintainer decides the architecture, by reading two directories whole: `src/ports/` and `src/glue/`.
 
-Every project is built the same way ([`METHOD.md`](METHOD.md) *Components and glue*). A component offers its functions as an inbound port and declares what it needs as an outbound port; it depends on no other component. An app's glue implements one component's outbound port with others' inbound ports, one call per function, and decides nothing; its composition root makes them all. The project's architecture check, in `src/architecture-test/`, keeps these rules on the source.
+Every project is built the same way ([`METHOD.md`](METHOD.md) *Components and glue*). A component offers its functions as an inbound port and declares what it needs as an outbound port, in a module of their own in `src/ports/`; it depends on its own ports and on no other component. An app's glue, in `src/glue/`, implements one component's outbound port with others' inbound ports, one call per function, sees nothing but the ports, and decides nothing; its composition root makes them all. The project's architecture check, in `src/architecture-test/`, keeps these rules on the source.
 
 ```mermaid
 flowchart LR
-  subgraph app["an app, in src/apps"]
-    root["composition root"]
+  subgraph reviewed["reviewed: src/ports, src/glue"]
+    pa["A's ports"]
     glue["glue"]
+    pb["B's ports"]
   end
   a["component A"] -- "its outbound port" --> glue
   glue -- "B's inbound port" --> b["component B"]
-  root -. "makes" .-> a
+  a -. "depends on" .-> pa
+  b -. "depends on" .-> pb
+  glue -. "depends on" .-> pa
+  glue -. "depends on" .-> pb
+  root["composition root, in src/apps"] -. "makes" .-> a
   root -. "makes" .-> b
   root -. "makes, starts its drivers" .-> glue
 ```
@@ -82,14 +87,18 @@ e2e/                          the end-to-end tests: the stories played from outs
   tests/                      a test per story, citing its id
   …                           the harness: the system started as it is deployed, a user played, the clock moved
 src/                          the code
-  components/<component>/     a component: depends on no other component, not even on its types
-    ports.<ext>               its inbound port, its outbound port and the value types they exchange;
-                              nothing else of it is visible (src/ports.rs in a Rust crate, ports.ts in TypeScript)
-    …                         its implementation, with its unit tests beside the code they test
-  apps/<app>/                 a thing that runs and is deployed on its own: a binary, a website, a function
-    <entry point>             the composition root: one instance of each component, the glue, the drivers started
-    glue/                     each component's outbound port, made of the inbound ports that provide it;
-                              the drivers that pass one component's events on to another; the converters
+  ports/<component>/          reviewed whole: a component's inbound port, its outbound port, the value types
+                              they exchange, its configuration, the migrations of its store; imports nothing
+                              of the project
+  glue/<app>/                 reviewed whole: each component's outbound port, made of the inbound ports that
+                              provide it; the drivers that pass one component's events on to another; the
+                              converters; depends on the ports only
+  components/<component>/     a component's implementation, with its unit tests: depends on its own ports and
+                              nothing else of the project; shows nothing but its ports and
+                              new(config, outbound) -> inbound
+  apps/<app>/                 a thing that runs and is deployed on its own: a binary, a website, a function;
+                              its composition root makes one instance of each component and the glue, and
+                              starts the drivers
   architecture-test/          the architecture check: the rules of components and glue, on the source, per language
 ```
 
