@@ -26,7 +26,7 @@ The changed stories, their end-to-end tests and the design: the uncommitted diff
 - A test of behaviour that already works and is unchanged is fine to add, but say so: it will pass now.
 
 ## Exit check
-1. The tests compile (the project's command for compiling tests without running them), and outside the test files the diff of this stage is stubs only, none of them in `src/ports/` or `src/glue/`. The architecture check of *Workflow* passes; if the project has none, or none for a language the code is in, write it first (`METHOD.md` *Components and glue*).
+1. The tests compile (the project's command for compiling tests without running them), and outside the test files the diff of this stage is stubs only, none of them in a component's `ports/` or an app's glue. The architecture check of *Workflow* passes; if the project has none, or none for a language the code is in, write it first (`METHOD.md` *Components and glue*).
 2. The project's test command: the new tests **fail**, by the stubs or by failed assertions. List which fail and how.
 3. Run the coverage script as *Workflow* gives it and confirm every story changed in stage 1 is cited by a unit test, unless *Workflow* says it is not testable by unit tests by nature.
 
