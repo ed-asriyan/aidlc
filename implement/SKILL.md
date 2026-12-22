@@ -14,6 +14,9 @@ Read *Components and glue* in `METHOD.md` and `design/README.md` first: the meth
 ## Input
 The stories, the user interface from stage 2 with its stubs and its temporary code (for a project with one), their end-to-end tests, the design (`design/README.md`, the ports, the glue), the stubs and the unit tests: the uncommitted diff. Start from the project's test commands to see what fails.
 
+## How the work is split
+In two rounds, each one agent per part the change reaches, all at once: a subagent given this skill, its part's card, the ports it implements or joins and the stories it serves. First the components, each agent within its component's `implementation/` until its unit tests pass; then, once every component is done, the apps, each agent within its app's composition root, its glue left as the design wrote it. Then you run the exit check over the whole and fix what is left between them. A round with one part you do yourself; a change to a file the parts share (a lock file, a workspace manifest) is yours, never an agent's.
+
 ## Scope
 - Fill the stub bodies and whatever the stories require behind them, outside the test files.
 - Everything the design left out is yours: the code inside each component (its application, pure rules, adapters), the composition root, what *Workflow* says only the implementation writes, and the removal of code a removed feature no longer needs.
