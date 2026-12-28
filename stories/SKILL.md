@@ -53,4 +53,4 @@ A story's id carries its epic's letter. A variant follows its base story and the
 ## Finish
 Run `.claude/skills/stories/scripts/story_format.py <stories document> '<story id regex>'` (both from *Workflow*): it checks the form of the document and the sentence of every story, and must report no break — fix each it reports, those this request did not make included. Whether what is under a sentence holds a further action it cannot tell: read every story you wrote for that yourself.
 
-Show the diff of the stories document, list the story ids you added, changed or removed, and **stop**. The next stage is `/ux`, run by the maintainer after review.
+Show the diff of the stories document, list the story ids you added, changed or removed, and **stop**. The next stage is `/ui`, run by the maintainer after review.

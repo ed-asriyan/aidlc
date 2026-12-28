@@ -3,7 +3,7 @@
 
 **Why.** Asked for a feature in one go, an agent writes code that matches the request as it read it, and no one can tell what else changed. Here a feature is first described from several sides — what users see, what it looks like, what tests prove, what it is made of — each reviewed on its own, and only then written as code that must agree with all of them.
 
-**How.** Add this repository to a project as a git submodule ([below](#using-it-in-a-project)). Type `/stories`, review; `/ux`, review; and so on through seven stages. The agent does one stage and stops.
+**How.** Add this repository to a project as a git submodule ([below](#using-it-in-a-project)). Type `/stories`, review; `/ui`, review; and so on through seven stages. The agent does one stage and stops.
 
 ## Projections
 A product has more dimensions than any description can hold. Every description — a story, a screenshot, a test, a diagram — is a projection: the product seen from one side. A cylinder is a rectangle from the side and a circle from above; neither alone is the cylinder, but together they leave only one shape it can be.
@@ -15,7 +15,7 @@ So every feature is described from several sides, and the code has to agree with
 | Projection | What it says of the product | Kind |
 |---|---|---|
 | Stories | what it does, as its users see it | wanted |
-| User experience | what it looks like: every screen and state (none if the product has no graphical interface) | wanted, then held by approved screenshots |
+| User interface | what it looks like: every screen and state (none if the product has no graphical interface) | wanted, then held by approved screenshots |
 | End-to-end tests | what it is proven to do, from outside, on the running system | guaranteed |
 | Design | what it is made of: components, their ports, the glue between them | wanted, its form held by the compiler and the architecture check |
 | Unit tests | what each component is proven to do, alone | guaranteed |
@@ -31,8 +31,8 @@ A feature changes every projection it shows in. They are changed one at a time, 
 ### 1. Stories — `/stories`
 The changed behaviour in `stories/README.md`, as a user sees it: what they do, with real values, and what they get back, word for word. The stories say what the product is meant to do now; what no longer applies is deleted.
 
-### 2. User experience — `/ux`
-The interface built for real — every screen, element and state the stories need, its texts and look finished — with stubs behind it. Reviewed by using it and with `/screenshots`. Skipped when the product has no graphical interface.
+### 2. User interface — `/ui`
+The interface built for real — every screen, element and state the stories need, its texts and look finished — with stubs behind it, and `ui/README.md`, the rules every screen keeps: the colours, the type, the layout, the components. Reviewed by using it and with `/screenshots`. Skipped when the product has no graphical interface.
 
 ### 3. End-to-end tests — `/e2e-tests`
 Each changed story played from outside, against the whole system as it is deployed, through the client a user has; where a story shows a screen, the test compares it with its approved screenshot. The tests know nothing of the code, so they come before the design. They fail: nothing is built yet.
@@ -90,6 +90,7 @@ AGENTS.md                     what the project is, and its Workflow: the values 
 .github/workflows/            CI: the unit and end-to-end tests of every pull request; CD: every commit to master deployed
 stories/README.md             what the system does, as the people who use it see it
 design/README.md              how it is built: a diagram of the apps, their components and the glue; a card per component
+ui/README.md                  how its user interface looks, on every screen (none if it has no graphical interface)
 e2e/                          the end-to-end tests: the stories played from outside against the running system
   tests/                      a test per story, citing its id
   …                           the harness: the system started as it is deployed, a user played, the clock moved
