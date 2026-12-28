@@ -8,7 +8,7 @@ argument-hint: the screens and states to show; the ones the current change touch
 
 Show the user interface as a person sees it, without them having to run it: the screens and states asked for ($ARGUMENTS; by default every screen and state the current change touches), each on a computer and on a phone.
 
-The project's own values — how to run its user interface locally, at which address, and how to reach a screen or a state — are in `AGENTS.md` *Workflow*, under *UX*. Read it first. If it says the project has no user interface, say so and stop.
+The project's own values — how to run its user interface locally, at which address, and how to reach a screen or a state — are in `AGENTS.md` *Workflow*, under *UI*. Read it first. If it says the project has no user interface, say so and stop.
 
 ## Steps
 1. **Run the interface** with the command *Workflow* gives, in the background, and wait until its address answers. Use what is running already if it is.
